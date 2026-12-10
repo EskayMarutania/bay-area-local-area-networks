@@ -30,19 +30,13 @@
 
       <form class="panel" data-form="subscribe" novalidate>
         <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label for="name">First Name</label>
+          <input id="name" name="name" type="text" autocomplete="given-name" required>
         </div>
 
-        <div class="row">
-          <div class="field">
-            <label for="name">First name <span class="hint">Optional</span></label>
-            <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80">
-          </div>
-          <div class="field">
-            <label for="zip">ZIP code <span class="hint">Optional, for local picks</span></label>
-            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5">
-          </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
 
         <!-- Honeypot: humans never see or fill this -->
@@ -52,9 +46,10 @@
         </div>
 
         <div class="field">
+          <p id="interest-question">Are you interested in hearing more from Bay Area Local Area Networks?</p>
           <label class="check" for="consent">
-            <input id="consent" name="consent" type="checkbox" value="yes" required>
-            <span>I agree to receive emails from Bay Area Local Networks. Unsubscribe any time. See the <a href="privacy.html">privacy notice</a>.</span>
+            <input id="consent" name="consent" type="checkbox" value="YES" aria-labelledby="interest-question interest-option">
+            <span id="interest-option">YES</span>
           </label>
         </div>
 

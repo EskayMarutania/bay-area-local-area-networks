@@ -12,9 +12,6 @@
 
   var loadedAt = Date.now();
 
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-
   function setStatus(form, text, kind) {
     var el = form.querySelector('.status');
     if (!el) return;
@@ -48,16 +45,6 @@
 
   var forms = document.querySelectorAll('form[data-form]');
   Array.prototype.forEach.call(forms, function (form) {
-    // Event date: today through 12 months out
-    var dateInput = form.querySelector('input[type="date"]');
-    if (dateInput) {
-      var today = new Date();
-      var max = new Date(today.getTime());
-      max.setFullYear(max.getFullYear() + 1);
-      dateInput.min = isoDate(today);
-      dateInput.max = isoDate(max);
-    }
-
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
 
@@ -73,11 +60,6 @@
 
       if (!payload.turnstile_token) {
         setStatus(form, 'Please wait for the verification check to finish, then submit again.', 'error');
-        return;
-      }
-
-      if (payload.form === 'event' && payload.end_time && payload.end_time <= payload.start_time) {
-        setStatus(form, 'End time must be after start time.', 'error');
         return;
       }
 
