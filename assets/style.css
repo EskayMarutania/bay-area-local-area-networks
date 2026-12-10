@@ -1,0 +1,138 @@
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --text: #1c1c1c;
+  --muted: #5b5b5b;
+  --accent: #0b6e4f;
+  --accent-dark: #08533b;
+  --border: #d9d6cc;
+  --error: #b3261e;
+  --success: #0b6e4f;
+  --radius: 10px;
+  --max: 720px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 17px; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+header.site {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+header.site .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.brand { font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: .01em; }
+nav a { margin-left: 1rem; text-decoration: none; font-weight: 500; }
+nav a:first-child { margin-left: 0; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+main { padding: 2.5rem 0 3rem; }
+
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .75rem; }
+h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.lede { color: var(--muted); font-size: 1.1rem; margin-top: 0; }
+
+.badge {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: .15rem .65rem;
+  margin-bottom: 1rem;
+}
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.card p { color: var(--muted); }
+
+.button, button[type="submit"] {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: var(--radius);
+  padding: .7rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover, button[type="submit"]:hover { background: var(--accent-dark); color: #fff; }
+button[disabled] { opacity: .6; cursor: progress; }
+
+form.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.field { margin-bottom: 1.1rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.hint { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; }
+
+input[type="text"], input[type="email"], input[type="url"], input[type="date"],
+input[type="time"], select, textarea {
+  width: 100%;
+  padding: .6rem .7rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+textarea { min-height: 8rem; resize: vertical; }
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(11, 110, 79, .35);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.check { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
+.check input { margin-top: .3rem; }
+
+/* Honeypot: off-screen, not display:none, so simple bots still fill it */
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+.turnstile-wrap { margin: 1.25rem 0; min-height: 65px; }
+
+.status { margin-top: 1rem; font-weight: 600; min-height: 1.5em; }
+.status.error { color: var(--error); }
+.status.success { color: var(--success); }
+
+footer.site { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+footer.site .wrap { padding-top: 1.25rem; padding-bottom: 2rem; }

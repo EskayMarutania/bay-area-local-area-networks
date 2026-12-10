@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://script.google.com https://script.googleusercontent.com; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Subscribe | Bay Area Local Networks</title>
+  <meta name="description" content="Subscribe to the Bay Area Local Networks newsletter.">
+  <link rel="canonical" href="https://localareanetworks.events/subscribe.html">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./">Bay Area Local Networks</a>
+      <nav aria-label="Main">
+        <a href="./">Home</a>
+        <a href="subscribe.html" aria-current="page">Subscribe</a>
+        <a href="submit-event.html">Submit an event</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Subscribe to the newsletter</h1>
+      <p class="lede">Launch news and a regular round-up of Bay Area events. A confirmation email follows; the subscription starts only after the link in it is used.</p>
+
+      <form class="panel" data-form="subscribe" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="name">First name <span class="hint">Optional</span></label>
+            <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="zip">ZIP code <span class="hint">Optional, for local picks</span></label>
+            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5">
+          </div>
+        </div>
+
+        <!-- Honeypot: humans never see or fill this -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label class="check" for="consent">
+            <input id="consent" name="consent" type="checkbox" value="yes" required>
+            <span>I agree to receive emails from Bay Area Local Networks. Unsubscribe any time. See the <a href="privacy.html">privacy notice</a>.</span>
+          </label>
+        </div>
+
+        <!-- REPLACE data-sitekey with the production Turnstile site key. The value below is Cloudflare's always-pass TEST key. -->
+        <div class="turnstile-wrap">
+          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-action="subscribe" data-theme="light"></div>
+        </div>
+
+        <button type="submit">Subscribe</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      &copy; 2026 Bay Area Local Networks &middot; <a href="privacy.html">Privacy</a>
+    </div>
+  </footer>
+  <script src="assets/forms.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://script.google.com https://script.googleusercontent.com; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Submit an event | Bay Area Local Networks</title>
+  <meta name="description" content="Submit a Bay Area event for the Bay Area Local Networks community calendar.">
+  <link rel="canonical" href="https://localareanetworks.events/submit-event.html">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./">Bay Area Local Networks</a>
+      <nav aria-label="Main">
+        <a href="./">Home</a>
+        <a href="subscribe.html">Subscribe</a>
+        <a href="submit-event.html" aria-current="page">Submit an event</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Submit an event</h1>
+      <p class="lede">Every submission is reviewed before it appears on the calendar. Events must take place in the Bay Area and be open to the public.</p>
+
+      <form class="panel" data-form="event" novalidate>
+        <div class="field">
+          <label for="title">Event title</label>
+          <input id="title" name="title" type="text" minlength="3" maxlength="120" required>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">Choose one</option>
+              <option>Music</option>
+              <option>Art</option>
+              <option>Tech</option>
+              <option>Community</option>
+              <option>Food</option>
+              <option>Workshop</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="start_time">Start time</label>
+            <input id="start_time" name="start_time" type="time" required>
+          </div>
+          <div class="field">
+            <label for="end_time">End time <span class="hint">Optional</span></label>
+            <input id="end_time" name="end_time" type="time">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="venue">Venue name</label>
+          <input id="venue" name="venue" type="text" minlength="2" maxlength="120" required>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="address">Street address</label>
+            <input id="address" name="address" type="text" autocomplete="street-address" maxlength="200" required>
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="60" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="url">Event link <span class="hint">Optional. Tickets or info page, must start with https://</span></label>
+          <input id="url" name="url" type="url" maxlength="300" pattern="https://.+" placeholder="https://">
+        </div>
+
+        <div class="field">
+          <label for="description">Description <span class="hint">10 to 1,000 characters. Put links in the field above, not here.</span></label>
+          <textarea id="description" name="description" minlength="10" maxlength="1000" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="organizer_email">Organizer email <span class="hint">Not published. Used only for questions about this listing.</span></label>
+          <input id="organizer_email" name="organizer_email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+
+        <!-- Honeypot: humans never see or fill this -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- REPLACE data-sitekey with the production Turnstile site key. The value below is Cloudflare's always-pass TEST key. -->
+        <div class="turnstile-wrap">
+          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-action="event" data-theme="light"></div>
+        </div>
+
+        <button type="submit">Submit event</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      &copy; 2026 Bay Area Local Networks &middot; <a href="privacy.html">Privacy</a>
+    </div>
+  </footer>
+  <script src="assets/forms.js" defer></script>
+</body>
+</html>
