@@ -13,7 +13,7 @@ Flow: page form + Cloudflare Turnstile -> Apps Script doPost (honeypot, fill-tim
 4. submit-event.html - event form
 5. privacy.html - placeholder privacy notice (complete before launch)
 6. assets/style.css, assets/forms.js - shared styles and submit handler
-7. apps-script/Code.gs - server code (paste into Apps Script; it does not run on GitHub)
+
 
 
 ## Tests
