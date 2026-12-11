@@ -31,27 +31,27 @@
       <form class="panel" data-form="event" novalidate>
         <div class="field">
           <label for="title">Title</label>
-          <input id="title" name="title" type="text">
+          <input id="title" name="title" type="text" minlength="3" maxlength="120" required>
         </div>
 
         <div class="field">
           <label for="location">Location</label>
-          <input id="location" name="location" type="text">
+          <input id="location" name="location" type="text" minlength="3" maxlength="200" placeholder="Venue, street address, city" required>
         </div>
 
         <div class="field">
           <label for="description">Description</label>
-          <textarea id="description" name="description"></textarea>
+          <textarea id="description" name="description" minlength="10" maxlength="1000" required></textarea>
         </div>
 
         <div class="row">
           <div class="field">
             <label for="date">Date</label>
-            <input id="date" name="date" type="date">
+            <input id="date" name="date" type="date" required>
           </div>
           <div class="field">
             <label for="start_time">Start Time</label>
-            <input id="start_time" name="start_time" type="time">
+            <input id="start_time" name="start_time" type="time" required>
           </div>
           <div class="field">
             <label for="end_time">End Time</label>
@@ -61,12 +61,12 @@
 
         <div class="field">
           <label for="price">Price</label>
-          <input id="price" name="price" type="text">
+          <input id="price" name="price" type="text" maxlength="40" placeholder="Free, $10, $10-$20">
         </div>
 
         <div class="field">
           <label for="tags">Tags</label>
-          <input id="tags" name="tags" type="text">
+          <input id="tags" name="tags" type="text" maxlength="160" placeholder="music, jazz, free (up to 5)">
         </div>
 
         <!-- Honeypot: humans never see or fill this -->
