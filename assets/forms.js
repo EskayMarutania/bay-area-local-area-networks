@@ -8,7 +8,7 @@
   'use strict';
 
   // REPLACE with the Apps Script web app /exec URL after deploying Code.gs.
-  var ENDPOINT = 'https://script.google.com/macros/s/REPLACE_WITH_DEPLOYMENT_ID/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx6G4g80a_SIYIbztCeouzICViDn6GKLclc90_ClqHUdgvAjVbYyRCNJOuHeMYlALJumg/exec';
 
   var loadedAt = Date.now();
 
